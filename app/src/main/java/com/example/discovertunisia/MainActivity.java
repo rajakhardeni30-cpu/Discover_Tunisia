@@ -1,24 +1,65 @@
 package com.example.discovertunisia;
 
 import android.os.Bundle;
+import android.widget.ImageButton;
+import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
+
+import com.google.android.material.navigation.NavigationView;
 
 public class MainActivity extends AppCompatActivity {
+
+    DrawerLayout drawerLayout;
+    NavigationView navigationView;
+    ImageButton menuButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        drawerLayout = findViewById(R.id.main);
+        navigationView = findViewById(R.id.navigationView);
+        menuButton = findViewById(R.id.menuButton);
+
+        // Open navigation drawer
+        menuButton.setOnClickListener(v -> {
+            drawerLayout.openDrawer(GravityCompat.START);
         });
+
+        // Navigation menu items
+        navigationView.setNavigationItemSelectedListener(item -> {
+
+            int id = item.getItemId();
+
+            if (id == R.id.nav_home) {
+                showMessage("Accueil");
+
+            } else if (id == R.id.nav_destinations) {
+                showMessage("Destinations");
+
+            } else if (id == R.id.nav_categories) {
+                showMessage("Catégories");
+
+            } else if (id == R.id.nav_favorites) {
+                showMessage("Mes favoris");
+
+            } else if (id == R.id.nav_profile) {
+                showMessage("Mon profil");
+
+            } else if (id == R.id.nav_about) {
+                showMessage("À propos");
+            }
+
+            drawerLayout.closeDrawer(GravityCompat.START);
+            return true;
+        });
+    }
+
+    private void showMessage(String message) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 }
