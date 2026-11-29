@@ -44,7 +44,9 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
 
             } else if (id == R.id.nav_categories) {
-                showMessage("Catégories");
+                Intent intent = new Intent(MainActivity.this,
+                        CategoriesScreen.class);
+                startActivity(intent);
 
             } else if (id == R.id.nav_favorites) {
                 showMessage("Mes favoris");
