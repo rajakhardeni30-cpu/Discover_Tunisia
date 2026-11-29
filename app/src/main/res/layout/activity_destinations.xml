@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🇹🇳 Discover Tunisia"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#164B9B"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Discover our beautiful places"
+            android:textSize="17sp"
+            android:textColor="#555555"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Sidi Bou Said -->
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:src="@drawable/img"
+            android:scaleType="centerCrop"
+            android:contentDescription="Sidi Bou Said"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sidi Bou Said"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#164B9B"
+            android:paddingTop="8dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="A beautiful blue and white village overlooking the Mediterranean Sea."
+            android:textSize="15sp"
+            android:textColor="#444444"
+            android:paddingBottom="20dp"/>
+
+        <!-- Sahara -->
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:src="@drawable/img_1"
+            android:scaleType="centerCrop"
+            android:contentDescription="Sahara Desert"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sahara Desert"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#164B9B"
+            android:paddingTop="8dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Discover the golden dunes and enjoy an unforgettable desert adventure."
+            android:textSize="15sp"
+            android:textColor="#444444"
+            android:paddingBottom="20dp"/>
+
+        <!-- Djerba -->
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:src="@drawable/img_2"
+            android:scaleType="centerCrop"
+            android:contentDescription="Djerba Island"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Djerba Island"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#164B9B"
+            android:paddingTop="8dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enjoy beautiful beaches, traditional villages and a relaxing atmosphere."
+            android:textSize="15sp"
+            android:textColor="#444444"
+            android:paddingBottom="20dp"/>
+
+        <!-- El Jem -->
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:src="@drawable/img_3"
+            android:scaleType="centerCrop"
+            android:contentDescription="El Jem"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="El Jem Amphitheatre"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#164B9B"
+            android:paddingTop="8dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Explore the impressive Roman amphitheatre and its ancient history."
+            android:textSize="15sp"
+            android:textColor="#444444"
+            android:paddingBottom="20dp"/>
+
+    </LinearLayout>
+</ScrollView>
