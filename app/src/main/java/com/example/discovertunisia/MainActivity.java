@@ -3,7 +3,7 @@ package com.example.discovertunisia;
 import android.os.Bundle;
 import android.widget.ImageButton;
 import android.widget.Toast;
-
+import android.content.Intent;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -30,7 +30,7 @@ public class MainActivity extends AppCompatActivity {
             drawerLayout.openDrawer(GravityCompat.START);
         });
 
-        // Navigation menu items
+
         navigationView.setNavigationItemSelectedListener(item -> {
 
             int id = item.getItemId();
@@ -39,7 +39,9 @@ public class MainActivity extends AppCompatActivity {
                 showMessage("Accueil");
 
             } else if (id == R.id.nav_destinations) {
-                showMessage("Destinations");
+                Intent intent = new Intent(MainActivity.this,
+                        DestinationsScreen.class);
+                startActivity(intent);
 
             } else if (id == R.id.nav_categories) {
                 showMessage("Catégories");
