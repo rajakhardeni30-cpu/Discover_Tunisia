@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🇹🇳 Discover Tunisia"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#164B9B"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Explore Tunisia by categories"
+            android:textSize="17sp"
+            android:textColor="#555555"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Beaches -->
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:src="@drawable/img_2"
+            android:scaleType="centerCrop"
+            android:contentDescription="Beaches"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🏖️ Beaches"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#164B9B"
+            android:padding="10dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Discover Tunisia's beautiful beaches, turquoise water and relaxing seaside destinations."
+            android:textSize="15sp"
+            android:textColor="#444444"
+            android:paddingBottom="20dp"/>
+
+        <!-- Desert -->
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:src="@drawable/img_1"
+            android:scaleType="centerCrop"
+            android:contentDescription="Desert"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🏜️ Desert"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#164B9B"
+            android:padding="10dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Explore the Sahara, golden dunes and amazing desert adventures."
+            android:textSize="15sp"
+            android:textColor="#444444"
+            android:paddingBottom="20dp"/>
+
+        <!-- Historical Sites -->
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:src="@drawable/img_3"
+            android:scaleType="centerCrop"
+            android:contentDescription="Historical sites"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🏛️ Historical Sites"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#164B9B"
+            android:padding="10dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Discover Tunisia's rich history, ancient monuments and Roman heritage."
+            android:textSize="15sp"
+            android:textColor="#444444"
+            android:paddingBottom="20dp"/>
+
+        <!-- Nature -->
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:src="@drawable/img"
+            android:scaleType="centerCrop"
+            android:contentDescription="Nature"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⛰️ Nature and Mountains"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#164B9B"
+            android:padding="10dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enjoy green landscapes, mountains and beautiful natural places."
+            android:textSize="15sp"
+            android:textColor="#444444"
+            android:paddingBottom="20dp"/>
+
+    </LinearLayout>
+</ScrollView>
