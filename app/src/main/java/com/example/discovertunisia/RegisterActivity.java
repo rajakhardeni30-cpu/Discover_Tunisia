@@ -52,7 +52,7 @@ public class RegisterActivity extends AppCompatActivity {
         tilConfirmPassword.setError(null);
 
         String name = etFullName.getText() != null ? etFullName.getText().toString().trim() : "";
-        String email = etRegEmail.getText() != null ? etRegEmail.getText().toString().trim() : "";
+        String email = etRegEmail.getText() != null ? etRegEmail.getText().toString().trim().toLowerCase(Locale.ROOT) : "";
         String password = etRegPassword.getText() != null ? etRegPassword.getText().toString() : "";
         String confirm = etConfirmPassword.getText() != null ? etConfirmPassword.getText().toString() : "";
 
@@ -80,20 +80,42 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        // توليد كود تفعيل من 6 أرقام
         String otpCode = String.format(Locale.US, "%06d", new Random().nextInt(1000000));
 
-        // تنبيه اختباري يوضح الكود المولد حتى يتم ربط خدمة الإرسال الفعلية عبر Gmail/Backend
-        Toast.makeText(
-                this,
-                "Code d'activation généré : " + otpCode,
-                Toast.LENGTH_LONG
-        ).show();
+        btnRegister.setEnabled(false);
+        btnRegister.setText("Envoi en cours...");
 
-        Intent intent = new Intent(RegisterActivity.this, VerifyOtpActivity.class);
-        intent.putExtra(VerifyOtpActivity.EXTRA_USER_NAME, name);
-        intent.putExtra(VerifyOtpActivity.EXTRA_USER_EMAIL, email);
-        intent.putExtra(VerifyOtpActivity.EXTRA_GENERATED_OTP, otpCode);
-        startActivity(intent);
+        GmailOtpSender.sendOtpEmail(email, name, otpCode, new GmailOtpSender.Callback() {
+            @Override
+            public void onSuccess() {
+                btnRegister.setEnabled(true);
+                btnRegister.setText("S'inscrire");
+
+                Toast.makeText(
+                        RegisterActivity.this,
+                        "Code envoyé à " + email,
+                        Toast.LENGTH_LONG
+                ).show();
+
+                Intent intent = new Intent(RegisterActivity.this, VerifyOtpActivity.class);
+                intent.putExtra(VerifyOtpActivity.EXTRA_USER_NAME, name);
+                intent.putExtra(VerifyOtpActivity.EXTRA_USER_EMAIL, email);
+                intent.putExtra(VerifyOtpActivity.EXTRA_USER_PASSWORD, password);
+                intent.putExtra(VerifyOtpActivity.EXTRA_GENERATED_OTP, otpCode);
+                startActivity(intent);
+            }
+
+            @Override
+            public void onError(String errorMessage) {
+                btnRegister.setEnabled(true);
+                btnRegister.setText("S'inscrire");
+
+                Toast.makeText(
+                        RegisterActivity.this,
+                        "Erreur d'envoi : " + errorMessage,
+                        Toast.LENGTH_LONG
+                ).show();
+            }
+        });
     }
 }

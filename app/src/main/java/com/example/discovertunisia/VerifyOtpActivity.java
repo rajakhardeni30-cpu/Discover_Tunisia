@@ -21,6 +21,7 @@ public class VerifyOtpActivity extends AppCompatActivity {
 
     public static final String EXTRA_USER_NAME = "extra_user_name";
     public static final String EXTRA_USER_EMAIL = "extra_user_email";
+    public static final String EXTRA_USER_PASSWORD = "extra_user_password";
     public static final String EXTRA_GENERATED_OTP = "extra_generated_otp";
 
     private TextView tvOtpSentInfo, tvResendOtp;
@@ -30,6 +31,7 @@ public class VerifyOtpActivity extends AppCompatActivity {
 
     private String userName;
     private String userEmail;
+    private String userPassword;
     private String currentOtp;
     private CountDownTimer resendTimer;
     private boolean canResend = false;
@@ -47,6 +49,7 @@ public class VerifyOtpActivity extends AppCompatActivity {
 
         userName = getIntent().getStringExtra(EXTRA_USER_NAME);
         userEmail = getIntent().getStringExtra(EXTRA_USER_EMAIL);
+        userPassword = getIntent().getStringExtra(EXTRA_USER_PASSWORD);
         currentOtp = getIntent().getStringExtra(EXTRA_GENERATED_OTP);
 
         if (!TextUtils.isEmpty(userEmail)) {
@@ -58,14 +61,35 @@ public class VerifyOtpActivity extends AppCompatActivity {
         btnVerifyOtp.setOnClickListener(v -> verifyCode());
 
         tvResendOtp.setOnClickListener(v -> {
-            if (!canResend) return;
-            currentOtp = String.format(Locale.US, "%06d", new Random().nextInt(1000000));
-            Toast.makeText(
-                    this,
-                    "Nouveau code d'activation : " + currentOtp,
-                    Toast.LENGTH_LONG
-            ).show();
-            startResendCountdown();
+            if (!canResend || TextUtils.isEmpty(userEmail)) return;
+            String newOtp = String.format(Locale.US, "%06d", new Random().nextInt(1000000));
+            canResend = false;
+            tvResendOtp.setText("Envoi en cours...");
+
+            GmailOtpSender.sendOtpEmail(userEmail, userName, newOtp, new GmailOtpSender.Callback() {
+                @Override
+                public void onSuccess() {
+                    currentOtp = newOtp;
+                    Toast.makeText(
+                            VerifyOtpActivity.this,
+                            "Nouveau code envoyé à " + userEmail,
+                            Toast.LENGTH_LONG
+                    ).show();
+                    startResendCountdown();
+                }
+
+                @Override
+                public void onError(String errorMessage) {
+                    canResend = true;
+                    tvResendOtp.setTextColor(getColor(R.color.tn_navy));
+                    tvResendOtp.setText("Renvoyer le code maintenant");
+                    Toast.makeText(
+                            VerifyOtpActivity.this,
+                            "Erreur d'envoi : " + errorMessage,
+                            Toast.LENGTH_LONG
+                    ).show();
+                }
+            });
         });
     }
 
@@ -85,11 +109,18 @@ public class VerifyOtpActivity extends AppCompatActivity {
             return;
         }
 
+        UsersAuthManager usersAuthManager = new UsersAuthManager(this);
+        usersAuthManager.registerOrUpdateUser(userName, userEmail, userPassword);
+        UsersAuthManager.RegisteredUser registeredUser = usersAuthManager.findUserByEmail(userEmail);
+        String resolvedName = (registeredUser != null && !TextUtils.isEmpty(registeredUser.name))
+                ? registeredUser.name
+                : UsersAuthManager.deriveNameFromEmail(userEmail);
+
         SharedPreferences prefs = getSharedPreferences(LoginActivity.PREFS_AUTH, MODE_PRIVATE);
         prefs.edit()
                 .putBoolean(LoginActivity.KEY_LOGGED_IN, true)
                 .putString(LoginActivity.KEY_USER_EMAIL, userEmail)
-                .putString("user_name", userName)
+                .putString(LoginActivity.KEY_USER_NAME, resolvedName)
                 .apply();
 
         Toast.makeText(this, "Compte activé avec succès !", Toast.LENGTH_SHORT).show();
