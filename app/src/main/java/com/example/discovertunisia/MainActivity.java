@@ -55,7 +55,9 @@ public class MainActivity extends AppCompatActivity {
                 showMessage("Mon profil");
 
             } else if (id == R.id.nav_about) {
-                showMessage("À propos");
+                Intent intent = new Intent(MainActivity.this,
+                        AboutActivity.class);
+                startActivity(intent);
             }
 
             drawerLayout.closeDrawer(GravityCompat.START);
