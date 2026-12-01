@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1061142454101",
+    "project_id": "discover-tunisia-339a2",
+    "storage_bucket": "discover-tunisia-339a2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1061142454101:android:ef690407dc25b6c06359dc",
+        "android_client_info": {
+          "package_name": "com.example.discovertunisia"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1061142454101-73t1dh8hgo63s54qj21ukudqqe4ap18v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.discovertunisia",
+            "certificate_hash": "a53bdb55e49f347491126127cf1ef51f807fd39d"
+          }
+        },
+        {
+          "client_id": "1061142454101-9u0o0lb7m8khlhlgv5ik1uooj5g2np40.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASKm64WGZvPydlvzkcf1YZofSKl_m2ppA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1061142454101-9u0o0lb7m8khlhlgv5ik1uooj5g2np40.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

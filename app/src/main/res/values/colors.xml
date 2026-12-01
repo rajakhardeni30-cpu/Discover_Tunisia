@@ -2,4 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- ألوان هوية Discover Tunisia وتدرجات العلم والسماء -->
+    <color name="tn_navy">#0D2B45</color>
+    <color name="tn_sky">#8EC3E6</color>
+    <color name="tn_red">#E70013</color>
+    <color name="tn_card_bg">#F7FBFF</color>
+    <color name="tn_muted">#5A738A</color>
+    <color name="tn_border">#D5E4F0</color>
 </resources>
