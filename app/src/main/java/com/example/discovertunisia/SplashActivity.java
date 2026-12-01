@@ -2,110 +2,158 @@ package com.example.discovertunisia;
 
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
 import android.content.Intent;
-import android.os.Build;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
 import android.view.animation.OvershootInterpolator;
-import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-@SuppressWarnings("CustomSplashScreen")
 public class SplashActivity extends AppCompatActivity {
 
-    private ImageView ivFlagTn;
-    private TextView tvAppName, tvTagline;
-    private ValueAnimator waveAnimator;
+    private static final long SPLASH_DELAY_MS = 3400L;
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private Runnable navigateRunnable;
+    private AnimatorSet flagAnimatorSet;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
 
-        ivFlagTn = findViewById(R.id.ivFlagTn);
-        tvAppName = findViewById(R.id.tvAppName);
-        tvTagline = findViewById(R.id.tvTagline);
+        View flagView = findViewById(R.id.ivFlagTn);
+        View sceneView = findViewById(R.id.ivTnBackground);
+        View appNameView = findViewById(R.id.tvAppName);
+        View taglineView = findViewById(R.id.tvTagline);
 
-        // إعداد بداية حركة العلم قبل النزول
-        ivFlagTn.setTranslationY(-350f);
-        ivFlagTn.setScaleX(0.85f);
-        ivFlagTn.setScaleY(0.85f);
-        ivFlagTn.setAlpha(0f);
+        animateOtherViews(sceneView, appNameView, taglineView);
 
-        ObjectAnimator moveDown = ObjectAnimator.ofFloat(ivFlagTn, "translationY", -350f, 0f);
-        moveDown.setDuration(1050);
-        moveDown.setInterpolator(new OvershootInterpolator(1.12f));
+        if (flagView != null) {
+            flagView.post(() -> startFlagAnimation(flagView));
+        }
 
-        ObjectAnimator scaleUpX = ObjectAnimator.ofFloat(ivFlagTn, "scaleX", 0.85f, 1.05f, 1f);
-        scaleUpX.setDuration(1050);
-
-        ObjectAnimator scaleUpY = ObjectAnimator.ofFloat(ivFlagTn, "scaleY", 0.85f, 1.05f, 1f);
-        scaleUpY.setDuration(1050);
-
-        ObjectAnimator fadeInFlag = ObjectAnimator.ofFloat(ivFlagTn, "alpha", 0f, 1f);
-        fadeInFlag.setDuration(550);
-
-        // إظهار اسم التطبيق ثم السطر التعريفي أسفل البطاقة
-        ObjectAnimator fadeInTitle = ObjectAnimator.ofFloat(tvAppName, "alpha", 0f, 1f);
-        fadeInTitle.setStartDelay(500);
-        fadeInTitle.setDuration(700);
-
-        ObjectAnimator fadeInTagline = ObjectAnimator.ofFloat(tvTagline, "alpha", 0f, 1f);
-        fadeInTagline.setStartDelay(700);
-        fadeInTagline.setDuration(700);
-
-        AnimatorSet startSet = new AnimatorSet();
-        startSet.playTogether(moveDown, scaleUpX, scaleUpY, fadeInFlag, fadeInTitle, fadeInTagline);
-        startSet.start();
-
-        // بدء حركة التموج والرفرفة بعد استقرار العلم
-        handler.postDelayed(this::startFlagWave, 1000);
-
-        // الانتقال إلى شاشة تسجيل الدخول بعد 3.2 ثانية
-        handler.postDelayed(() -> {
-            Intent intent = new Intent(SplashActivity.this, LoginActivity.class);
-            startActivity(intent);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, android.R.anim.fade_in, android.R.anim.fade_out);
-            } else {
-                @SuppressWarnings("deprecation")
-                int enterAnim = android.R.anim.fade_in;
-                @SuppressWarnings("deprecation")
-                int exitAnim = android.R.anim.fade_out;
-                overridePendingTransition(enterAnim, exitAnim);
+        navigateRunnable = () -> {
+            if (isFinishing() || isDestroyed()) {
+                return;
             }
+            SharedPreferences authPrefs = getSharedPreferences(LoginActivity.PREFS_AUTH, MODE_PRIVATE);
+            boolean isLoggedIn = authPrefs.getBoolean(LoginActivity.KEY_LOGGED_IN, false);
+
+            Class<?> targetActivity = isLoggedIn ? MainActivity.class : LoginActivity.class;
+            Intent intent = new Intent(SplashActivity.this, targetActivity);
+            startActivity(intent);
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
             finish();
-        }, 3200);
+        };
+        handler.postDelayed(navigateRunnable, SPLASH_DELAY_MS);
     }
 
-    private void startFlagWave() {
-        waveAnimator = ValueAnimator.ofFloat(-1f, 1f);
-        waveAnimator.setDuration(480);
-        waveAnimator.setRepeatMode(ValueAnimator.REVERSE);
-        waveAnimator.setRepeatCount(ValueAnimator.INFINITE);
-        waveAnimator.setInterpolator(new AccelerateDecelerateInterpolator());
-        waveAnimator.addUpdateListener(animation -> {
-            float v = (float) animation.getAnimatedValue();
-            ivFlagTn.setRotation(v * 6.5f);
-            ivFlagTn.setTranslationX(v * 7f);
-            ivFlagTn.setScaleX(1f + (v * 0.065f));
-            ivFlagTn.setScaleY(1f - (v * 0.035f));
-        });
-        waveAnimator.start();
+    private void startFlagAnimation(View flagView) {
+        if (isFinishing() || isDestroyed() || flagView == null) {
+            return;
+        }
+
+        float centerX = flagView.getWidth() / 2f;
+        float centerY = flagView.getHeight() / 2f;
+        flagView.setPivotX(centerX > 0 ? centerX : flagView.getMeasuredWidth() / 2f);
+        flagView.setPivotY(centerY > 0 ? centerY : flagView.getMeasuredHeight() / 2f);
+
+        flagView.setTranslationY(0f);
+        flagView.setRotation(0f);
+        flagView.setScaleX(1f);
+        flagView.setScaleY(1f);
+
+        ObjectAnimator jumpUpY = ObjectAnimator.ofFloat(flagView, View.TRANSLATION_Y, 0f, -52f);
+        jumpUpY.setDuration(550);
+        jumpUpY.setInterpolator(new DecelerateInterpolator(1.3f));
+
+        ObjectAnimator scaleUpX = ObjectAnimator.ofFloat(flagView, View.SCALE_X, 1f, 1.2f);
+        scaleUpX.setDuration(550);
+        scaleUpX.setInterpolator(new DecelerateInterpolator());
+
+        ObjectAnimator scaleUpY = ObjectAnimator.ofFloat(flagView, View.SCALE_Y, 1f, 1.2f);
+        scaleUpY.setDuration(550);
+        scaleUpY.setInterpolator(new DecelerateInterpolator());
+
+        ObjectAnimator spin360 = ObjectAnimator.ofFloat(flagView, View.ROTATION, 0f, 360f);
+        spin360.setDuration(1050);
+        spin360.setInterpolator(new AccelerateDecelerateInterpolator());
+
+        AnimatorSet jumpAndSpinPhase = new AnimatorSet();
+        jumpAndSpinPhase.playTogether(jumpUpY, scaleUpX, scaleUpY, spin360);
+
+        ObjectAnimator fallDownY = ObjectAnimator.ofFloat(flagView, View.TRANSLATION_Y, -52f, 0f);
+        fallDownY.setDuration(500);
+        fallDownY.setInterpolator(new AccelerateInterpolator(1.3f));
+
+        ObjectAnimator scaleBackX = ObjectAnimator.ofFloat(flagView, View.SCALE_X, 1.2f, 1f);
+        scaleBackX.setDuration(500);
+        scaleBackX.setInterpolator(new OvershootInterpolator(0.9f));
+
+        ObjectAnimator scaleBackY = ObjectAnimator.ofFloat(flagView, View.SCALE_Y, 1.2f, 1f);
+        scaleBackY.setDuration(500);
+        scaleBackY.setInterpolator(new OvershootInterpolator(0.9f));
+
+        AnimatorSet returnPhase = new AnimatorSet();
+        returnPhase.playTogether(fallDownY, scaleBackX, scaleBackY);
+
+        flagAnimatorSet = new AnimatorSet();
+        flagAnimatorSet.playSequentially(jumpAndSpinPhase, returnPhase);
+        flagAnimatorSet.setStartDelay(250);
+        flagAnimatorSet.start();
+    }
+
+    private void animateOtherViews(View sceneView, View appNameView, View taglineView) {
+        if (sceneView != null) {
+            sceneView.setAlpha(0.25f);
+            sceneView.setScaleX(0.95f);
+            sceneView.setScaleY(0.95f);
+            sceneView.animate()
+                    .alpha(1f)
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(650)
+                    .setInterpolator(new AccelerateDecelerateInterpolator())
+                    .start();
+        }
+
+        if (appNameView != null) {
+            appNameView.setTranslationY(18f);
+            appNameView.animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setStartDelay(220)
+                    .setDuration(600)
+                    .setInterpolator(new AccelerateDecelerateInterpolator())
+                    .start();
+        }
+
+        if (taglineView != null) {
+            taglineView.setTranslationY(18f);
+            taglineView.animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setStartDelay(400)
+                    .setDuration(600)
+                    .setInterpolator(new AccelerateDecelerateInterpolator())
+                    .start();
+        }
     }
 
     @Override
     protected void onDestroy() {
-        super.onDestroy();
-        handler.removeCallbacksAndMessages(null);
-        if (waveAnimator != null) {
-            waveAnimator.cancel();
+        if (navigateRunnable != null) {
+            handler.removeCallbacks(navigateRunnable);
         }
+        if (flagAnimatorSet != null) {
+            flagAnimatorSet.cancel();
+        }
+        super.onDestroy();
     }
 }
