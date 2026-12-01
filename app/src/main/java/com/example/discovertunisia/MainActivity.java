@@ -53,10 +53,12 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
 
             } else if (id == R.id.nav_favorites) {
-                showMessage("Mes favoris");
+                Intent intent = new Intent(MainActivity.this, FavoritesActivity.class);
+                startActivity(intent);
 
             } else if (id == R.id.nav_profile) {
-                showMessage("Mon profil");
+                Intent intent = new Intent(MainActivity.this, ProfileActivity.class);
+                startActivity(intent);
 
             } else if (id == R.id.nav_about) {
                 showMessage("À propos");
